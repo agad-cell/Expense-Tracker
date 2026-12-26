@@ -14,7 +14,7 @@ while True:
     if user_value == 1:
         ex_name = input("Enter the expense name: ")
         amount = int(input("Enter the amount: "))
-        category = input("Which category it belongs too:")
+        category = input("Which category it belongs too: ")
         detail = {
             "name": ex_name,
             "amount": amount,
@@ -28,5 +28,6 @@ while True:
     elif user_value==3:
         total=0
         for i in expense:
-            total+=i[amount]
-            print(total)
+            total+=i["amount"]
+            print(f"You spent {i["amount"]} on {i["name"]}")
+        print("Your total spending is:", total)
