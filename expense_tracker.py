@@ -8,6 +8,7 @@ print('''Expense Tracker
 
 expense=[]
 
+
 while True:
     
     user_value = int(input("Choose a option between 1-6 "))
@@ -31,3 +32,6 @@ while True:
             total+=i["amount"]
             print(f"You spent {i["amount"]} on {i["name"]}")
         print("Your total spending is:", total)
+    elif user_value==4:
+        for i in expense:
+            print(f"you spent {i["amount"]} on category {i["category"]}")
