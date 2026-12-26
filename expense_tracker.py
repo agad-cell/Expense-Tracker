@@ -36,8 +36,13 @@ while True:
         for i in expense:
             print(f"you spent {i["amount"]} on category {i["category"]}")
     elif user_value==5:
-        user_category=input("Which category expenses do you want to see?")
+        user_category=input("Which category expenses do you want to see? ")
         for i in expense:
             if i["category"]==user_category:
              print(i)
+    elif user_value==6:
+        print("Thank You For Using My Expense Tracker")
+        break
+    else:
+        print("Wrong choice")
 
