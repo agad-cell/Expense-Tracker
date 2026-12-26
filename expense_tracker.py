@@ -35,3 +35,9 @@ while True:
     elif user_value==4:
         for i in expense:
             print(f"you spent {i["amount"]} on category {i["category"]}")
+    elif user_value==5:
+        user_category=input("Which category expenses do you want to see?")
+        for i in expense:
+            if i["category"]==user_category:
+             print(i)
+
