@@ -83,6 +83,8 @@ while True:
         for i in expense:
             if i["category"]==user_category:
              print(i)
+            else:
+                print("category not found")
     elif user_value==6:
         print("Thank You For Using My Expense Tracker")
         break
