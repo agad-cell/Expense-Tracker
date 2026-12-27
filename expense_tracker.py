@@ -9,14 +9,19 @@ print('''Expense Tracker
 expense=[]
 
 
+def isEmpty():
+     if expense==[]:
+        print("Your expenses are nothing")
+        
+ 
 while True:
     
     user_value = int(input("Choose a option between 1-6 "))
     if user_value == 1:
 
         while True:
-            ex_name = input("Enter the expense name: ").strip()
-            category = input("Which category it belongs too: ").strip()
+            ex_name = input("Enter the expense name: ").strip().lower()
+            category = input("Which category it belongs too: ").strip().lower()
             if category == "" or ex_name=="":
                     print("don't leave category and expense name empty")
                     continue
@@ -43,21 +48,37 @@ while True:
        
     
     elif user_value==2:
+        isEmpty()
+        # continue
         for key in expense:
             print(f"Expense: {key["name"]}")
             print(f"Amount: {key["amount"]}")
             print(f"Category: {key["category"]}")
             print("----------------------")
     elif user_value==3:
+        isEmpty()
+        # continue
         total=0
         for i in expense:
             total+=i["amount"]
             print(f"You spent {i["amount"]} on {i["name"]}")
         print("Your total spending is:", total)
     elif user_value==4:
+        isEmpty()
+        categoryTotal={}
         for i in expense:
-            print(f"you spent {i["amount"]} on category {i["category"]}")
+          category = i["category"]
+
+          if category in categoryTotal:
+            categoryTotal[category] += i["amount"]
+          else:
+            categoryTotal[category] = i["amount"]
+
+        for i in categoryTotal:
+             print(f"Total spent on {i}: {categoryTotal[i]}")
     elif user_value==5:
+        isEmpty()
+        # continue
         user_category=input("Which category expenses do you want to see? ")
         for i in expense:
             if i["category"]==user_category:
