@@ -13,12 +13,27 @@ while True:
     
     user_value = int(input("Choose a option between 1-6 "))
     if user_value == 1:
-        ex_name = input("Enter the expense name: ").strip()
-        amount = float(input("Enter the amount: "))
+
+        while True:
+            ex_name = input("Enter the expense name: ").strip()
+            category = input("Which category it belongs too: ").strip()
+            if category == "" or ex_name=="":
+                    print("don't leave category and expense name empty")
+                    continue
+            if not ex_name.isalpha() or not category.isalpha():
+                    print("Kindly enter a correct name")
+                    continue
+            break
+
+        while True:
+              amount = float(input("Enter the amount: "))
+              if amount<=0:
+                print("Kindly don't enter a negative or 0 number")
+              else: 
+                  break
         
-        category = input("Which category it belongs too: ").strip()
-        if category == "" or ex_name=="":
-            print("enter a value")
+        
+        
         detail = {
             "name": ex_name,
             "amount": amount,
@@ -26,15 +41,7 @@ while True:
         }
         expense.append(detail)
        
-        
-        while True:
-         if ex_name.isalpha() and category.isalpha()==False:
-                print("Kindly enter a correct name")
-         if amount<=0:
-                 print("Kindly don't enter a negative or 0 number")
-         if expense=="":
-                print("Your expenses are nothing")
-                break
+    
     elif user_value==2:
         for key in expense:
             print(f"Expense: {key["name"]}")
